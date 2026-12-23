@@ -1,5 +1,5 @@
 // avdicmedia.com: privremena stranica "u izradi" (isto ponašanje kao raniji Cloudflare Worker).
-// avdicmedia.ba i www adrese se preusmjeravaju na https://avdicmedia.com
+// www.avdicmedia.com se preusmjerava na https://avdicmedia.com
 const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "public");
 const TYPES = { ".html": "text/html; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8",
@@ -14,7 +14,7 @@ const FILES = /^\/(assets\/|favicon\.ico$|robots\.txt$|sitemap\.xml$)/;
 
 http.createServer((req, res) => {
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().split(":")[0].toLowerCase();
-  if (/^(www\.)?avdicmedia\.ba$/.test(host) || host === "www.avdicmedia.com") {
+  if (host === "www.avdicmedia.com") {
     // 302 dok se novi sajt ne objavi; tada promijeniti u 301
     const target = req.url.startsWith("/") ? req.url : "/";
     res.writeHead(302, { location: "https://avdicmedia.com" + target });
