@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="364" height="100" viewBox="0 0 364 100">
+	<rect x="1" y="1" width="362" height="98" rx="6" fill="#fff" stroke="#d9d9da" stroke-width="2"/>
+	<circle cx="50" cy="50" r="30" fill="#231f20"/>
+	<path d="M36 51l10 10 18-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+	<text x="98" y="45" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#231f20" letter-spacing="1">CERTIFIKAT</text>
+	<text x="98" y="71" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6d6e71">pouzdanog poslovanja 2026</text>
+</svg>
