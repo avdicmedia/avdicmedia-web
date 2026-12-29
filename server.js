@@ -192,7 +192,7 @@ http.createServer((req, res) => {
     if (name) { res.writeHead(301, { location: "/" + name.replace(/\.html$/, "") + query }); return res.end(); }
   }
   // stara adresa s .html ili s kosom crtom na kraju -> ista stranica bez nastavka
-  if (!SHARED.test(p) && p.endsWith(".html") && asked !== "/" && (asked.endsWith(".html") || asked.endsWith("/")) && fs.existsSync(file)) {
+  if (!SHARED.test(p) && !/^\/google[0-9a-f]+\.html$/.test(p) && p.endsWith(".html") && asked !== "/" && (asked.endsWith(".html") || asked.endsWith("/")) && fs.existsSync(file)) {
     res.writeHead(301, { location: p.slice(0, -5) + query }); return res.end();
   }
   serveFile(req, res, file, p, lang);
