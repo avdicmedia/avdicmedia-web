@@ -2,6 +2,11 @@
 // Postavke (varijable okoline): RECAPTCHA_SECRET, SMTP_USER, SMTP_PASS, opcionalno SMTP_HOST, SMTP_PORT, MAIL_TO, MAIL_FROM.
 const http = require("http"), https = require("https"), fs = require("fs"), path = require("path"), zlib = require("zlib");
 
+// vrijednosti iz .env znaju doći s razmakom, navodnicima ili znakom novog reda na kraju
+for (const k of ["RECAPTCHA_SECRET", "SMTP_USER", "SMTP_PASS", "SMTP_HOST", "SMTP_PORT", "MAIL_TO", "MAIL_FROM"]) {
+  if (process.env[k] != null) process.env[k] = String(process.env[k]).trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+}
+if (process.env.SMTP_PASS) process.env.SMTP_PASS = process.env.SMTP_PASS.replace(/\s+/g, "");
 const ROOT = path.join(__dirname, "public");
 const DOMAIN = process.env.SITE_DOMAIN || "avdicmedia.com";
 const PHONE = "+387 62 065 772";
@@ -105,7 +110,7 @@ function handleForm(req, res) {
       if (tooMany(ip)) return json(req, res, 429, false, "Previše pokušaja. Pokušajte ponovo za nekoliko minuta.");
       const captchaError = await verifyCaptcha(token, ip);
       if (captchaError) {
-        console.error("reCAPTCHA provjera nije prošla:", captchaError);
+        console.error("reCAPTCHA provjera nije prošla:", captchaError, "| dužina tokena:", token.length, "| dužina ključa:", process.env.RECAPTCHA_SECRET.length);
         res.setHeader("x-captcha-error", captchaError.replace(/[^a-z0-9:,_-]/gi, ""));
         return json(req, res, 422, false, "Provjera „Nisam robot\" nije uspjela. Pokušajte ponovo.");
       }
