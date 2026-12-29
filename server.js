@@ -160,6 +160,26 @@ function handleForm(req, res, hostLang) {
 }
 
 // ---------- server ----------
+const OLD_SERVICE = {
+  "web-dizajn": "izrada-web-stranica", "izrada-web-stranica": "izrada-web-stranica", "web-shop": "izrada-web-trgovina", "izrada-web-shopa": "izrada-web-trgovina",
+  "instagram-marketing": "vodjenje-drustvenih-mreza", "social-media-marketing": "vodjenje-drustvenih-mreza", "facebook-marketing": "vodjenje-drustvenih-mreza",
+  "google-ads": "oglasavanje-na-internetu", "meta-ads": "oglasavanje-na-internetu", "oglasavanje": "oglasavanje-na-internetu",
+  "seo-optimizacija": "seo-optimizacija", "seo": "seo-optimizacija",
+  "branding": "brendiranje-i-dizajn", "dizajn-ambalaze": "brendiranje-i-dizajn", "graficki-dizajn": "brendiranje-i-dizajn", "logo-dizajn": "brendiranje-i-dizajn",
+};
+const OLD_TOOL = { "rjecnik-marketinga": "alat-rjecnik-marketinga", "roas-kalkulator": "alat-roas-kalkulator", "dimenzije-objava": "alat-dimenzije-objava" };
+// vraća novu bosansku adresu (bez kose crte na početku) za adresu starog sajta, ili null
+function legacy(p) {
+  const q = p.replace(/\.html$/, "").replace(/\/+$/, "");
+  let m;
+  if ((m = /^\/blog\/([a-z0-9-]+)$/.exec(q))) return fs.existsSync(path.join(ROOT, "bs", "blog-" + m[1] + ".html")) ? "blog-" + m[1] : "blog";
+  if ((m = /^\/usluge\/([a-z0-9-]+)$/.exec(q))) return OLD_SERVICE[m[1]] || "usluge";
+  if (/^\/klijenti(\/[a-z0-9-]+)?$/.test(q) || /^\/reference(\/[a-z0-9-]+)?$/.test(q)) return "portfolio";
+  if ((m = /^\/resursi(?:\/([a-z0-9-]+))?$/.exec(q))) return OLD_TOOL[m[1]] || "besplatni-alati";
+  if (q === "/politika-privatnosti") return "zastita-licnih-podataka";
+  return null;
+}
+
 http.createServer((req, res) => {
   let host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().split(":")[0].toLowerCase();
   if (host.startsWith("www.") && Object.values(DOMAINS).includes(host.slice(4))) {
@@ -182,6 +202,13 @@ http.createServer((req, res) => {
   if (p === "/favicon.ico") p = "/img/favicon.ico";
   if (p === "/") p = "/index.html";
   else if (!path.extname(p)) p = p.replace(/\/$/, "") + ".html"; // /usluge -> usluge.html (adrese su bez .html)
+
+  // adrese starog sajta (bio je na bosanskom) -> ista tema na novom bosanskom sajtu
+  const old = legacy(asked);
+  if (old !== null) {
+    res.writeHead(301, { location: (lang === "bs" ? "/" : "https://avdicmedia.ba/") + old });
+    return res.end();
+  }
 
   const dir = SHARED.test(p) ? ROOT : path.join(ROOT, lang);
   const file = path.join(dir, p);
