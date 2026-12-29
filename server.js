@@ -76,8 +76,8 @@ function verifyCaptcha(token, ip) {
     const body = new URLSearchParams({ secret: process.env.RECAPTCHA_SECRET, response: token, remoteip: ip }).toString();
     const r = https.request("https://www.google.com/recaptcha/api/siteverify",
       { method: "POST", timeout: 10000, headers: { "content-type": "application/x-www-form-urlencoded", "content-length": Buffer.byteLength(body) } },
-      resp => { let d = ""; resp.on("data", c => d += c); resp.on("end", () => { try { resolve(JSON.parse(d).success === true); } catch { resolve(false); } }); });
-    r.on("error", () => resolve(false)); r.on("timeout", () => { r.destroy(); resolve(false); });
+      resp => { let d = ""; resp.on("data", c => d += c); resp.on("end", () => { try { const j = JSON.parse(d); resolve(j.success === true ? "" : "google:" + (j["error-codes"] || []).join(",")); } catch { resolve("odgovor:" + resp.statusCode); } }); });
+    r.on("error", e => resolve("mreza:" + (e && e.code))); r.on("timeout", () => { r.destroy(); resolve("mreza:timeout"); });
     r.end(body);
   });
 }
@@ -103,7 +103,12 @@ function handleForm(req, res) {
         return json(req, res, 500, false, "Forma još nije podešena. Pozovite nas na " + PHONE + ".");
       }
       if (tooMany(ip)) return json(req, res, 429, false, "Previše pokušaja. Pokušajte ponovo za nekoliko minuta.");
-      if (!(await verifyCaptcha(token, ip))) return json(req, res, 422, false, "Provjera „Nisam robot\" nije uspjela. Pokušajte ponovo.");
+      const captchaError = await verifyCaptcha(token, ip);
+      if (captchaError) {
+        console.error("reCAPTCHA provjera nije prošla:", captchaError);
+        res.setHeader("x-captcha-error", captchaError.replace(/[^a-z0-9:,_-]/gi, ""));
+        return json(req, res, 422, false, "Provjera „Nisam robot\" nije uspjela. Pokušajte ponovo.");
+      }
 
       const port = Number(process.env.SMTP_PORT || 465);
       const mailer = require("nodemailer").createTransport({
