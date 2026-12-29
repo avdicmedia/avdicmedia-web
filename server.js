@@ -176,9 +176,12 @@ http.createServer((req, res) => {
   }
   if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { allow: "GET, HEAD" }); return res.end(); }
 
-  if (p === "/index.html") { res.writeHead(301, { location: "/" }); return res.end(); }
+  const query = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+  if (p === "/index.html" || p === "/index") { res.writeHead(301, { location: "/" + query }); return res.end(); }
+  const asked = p;
+  if (p === "/favicon.ico") p = "/img/favicon.ico";
   if (p === "/") p = "/index.html";
-  else if (!path.extname(p)) p = p.replace(/\/$/, "") + ".html"; // /usluge -> usluge.html
+  else if (!path.extname(p)) p = p.replace(/\/$/, "") + ".html"; // /usluge -> usluge.html (adrese su bez .html)
 
   const dir = SHARED.test(p) ? ROOT : path.join(ROOT, lang);
   const file = path.join(dir, p);
@@ -186,7 +189,11 @@ http.createServer((req, res) => {
   if (!SHARED.test(p) && p.endsWith(".html") && !fs.existsSync(file)) {
     // adresa iz druge jezičke verzije (npr. /usluge.html na engleskoj domeni) -> ista stranica na ovom jeziku
     const name = OTHER_NAME[lang][p.slice(1)];
-    if (name) { res.writeHead(301, { location: "/" + name }); return res.end(); }
+    if (name) { res.writeHead(301, { location: "/" + name.replace(/\.html$/, "") + query }); return res.end(); }
+  }
+  // stara adresa s .html ili s kosom crtom na kraju -> ista stranica bez nastavka
+  if (!SHARED.test(p) && p.endsWith(".html") && asked !== "/" && (asked.endsWith(".html") || asked.endsWith("/")) && fs.existsSync(file)) {
+    res.writeHead(301, { location: p.slice(0, -5) + query }); return res.end();
   }
   serveFile(req, res, file, p, lang);
 }).listen(process.env.PORT || 3000, "0.0.0.0", () => console.log("Radi na portu " + (process.env.PORT || 3000)));

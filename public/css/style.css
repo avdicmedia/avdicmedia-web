@@ -5811,7 +5811,7 @@ svg:not(:root) {
 .lp-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; background: var(--brand); color: #fff; }
 .lp-points li { padding: 44px 4vw 46px; border-left: 1px solid rgba(255, 255, 255, 0.22); }
 .lp-points li:first-child { border-left: 0; }
-.lp-points h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; }
+.lp-points h2, .lp-points h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; }
 .lp-points p { margin: 0; font-size: 17px; line-height: 25px; opacity: 0.92; }
 .lp-steps { padding: 90px 0 100px; background: #f3f7f4; }
 .lp-steps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; max-width: 1360px; margin: 0 auto; padding: 0 var(--gutter); list-style: none; }

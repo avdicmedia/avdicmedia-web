@@ -3,17 +3,33 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Website Speed: What Core Web Vitals Are and Why a Slow Site Loses Customers – Avdić Media</title>
-	<meta name="description" content="Core Web Vitals made simple: LCP, INP and CLS, Google's thresholds for a good score, how to check them for free and what slows business websites down most.">
-	<link rel="canonical" href="https://avdicmedia.com/blog-website-speed-core-web-vitals-explained.html">
-	<link rel="alternate" hreflang="bs" href="https://avdicmedia.ba/blog-brzina-web-stranice-core-web-vitals.html">
-	<link rel="alternate" hreflang="en" href="https://avdicmedia.com/blog-website-speed-core-web-vitals-explained.html">
-	<link rel="alternate" hreflang="x-default" href="https://avdicmedia.com/blog-website-speed-core-web-vitals-explained.html">
+	<title>Website Speed: Core Web Vitals and Why Slow Sites Lose</title>
+	<meta name="description" content="Core Web Vitals made simple: LCP, INP and CLS, Google's thresholds for a good score, how to check them for free and what slows business sites down most.">
+	<meta property="og:type" content="article">
+	<meta property="og:site_name" content="Avdić Media">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:locale:alternate" content="bs_BA">
+	<meta property="og:title" content="Website Speed: Core Web Vitals and Why Slow Sites Lose">
+	<meta property="og:description" content="Core Web Vitals made simple: LCP, INP and CLS, Google's thresholds for a good score, how to check them for free and what slows business sites down most.">
+	<meta property="og:url" content="https://avdicmedia.com/blog-website-speed-core-web-vitals-explained">
+	<meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="preconnect" href="https://images.unsplash.com">
+	<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://avdicmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://avdicmedia.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Website Speed: What Core Web Vitals Are and Why a Slow Site Loses Customers", "item": "https://avdicmedia.com/blog-website-speed-core-web-vitals-explained"}]}, {"@type": "BlogPosting", "headline": "Website Speed: What Core Web Vitals Are and Why a Slow Site Loses Customers", "description": "Core Web Vitals made simple: LCP, INP and CLS, Google's thresholds for a good score, how to check them for free and what slows business sites down most.", "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=630&q=80", "inLanguage": "en", "mainEntityOfPage": "https://avdicmedia.com/blog-website-speed-core-web-vitals-explained", "author": {"@type": "Organization", "name": "Avdić Media", "url": "https://avdicmedia.com/"}, "publisher": {"@type": "Organization", "name": "Avdić Media", "logo": {"@type": "ImageObject", "url": "https://avdicmedia.com/img/logo.png"}}, "datePublished": "2026-12-03", "dateModified": "2026-12-03"}]}</script>
+	<link rel="canonical" href="https://avdicmedia.com/blog-website-speed-core-web-vitals-explained">
+	<link rel="alternate" hreflang="bs" href="https://avdicmedia.ba/blog-brzina-web-stranice-core-web-vitals">
+	<link rel="alternate" hreflang="en" href="https://avdicmedia.com/blog-website-speed-core-web-vitals-explained">
+	<link rel="alternate" hreflang="x-default" href="https://avdicmedia.com/blog-website-speed-core-web-vitals-explained">
 	<meta name="theme-color" content="#ffffff">
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
 	<link rel="icon" type="image/svg+xml" href="img/favicon-am.svg">
+	<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css?family=Rubik:300,400,700&amp;subset=latin-ext&amp;display=block" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Rubik:300,400,700&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
 	<link href="css/style.css" rel="stylesheet">
 	<script>
 		/* returning visitors who already answered the cookie notice never see it flash */
@@ -27,63 +43,63 @@
 		<img class="brand__logo" src="img/logo.png" width="719" height="170" alt="Avdić Media">
 	</a>
 
-	<div class="lang-bar"><a href="https://avdicmedia.ba/blog-brzina-web-stranice-core-web-vitals.html" hreflang="bs" lang="bs" title="Bosanski">BIH</a><i aria-hidden="true"></i><a class="is-on" aria-current="true" title="English">ENG</a></div><a class="nav-toggle" href="#main-nav" role="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false"><span></span></a>
+	<div class="lang-bar"><a href="https://avdicmedia.ba/blog-brzina-web-stranice-core-web-vitals" hreflang="bs" lang="bs" title="Bosanski">BIH</a><i aria-hidden="true"></i><a class="is-on" aria-current="true" title="English">ENG</a></div><a class="nav-toggle" href="#main-nav" role="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false"><span></span></a>
 
 	<ul class="main-nav" id="main-nav">
 		<li class="main-nav__item"><a href="./" title="Home"><span>Home</span></a></li>
-		<li class="main-nav__item has-mega"><a href="services.html" title="Services" aria-haspopup="true"><span>Services</span></a>
+		<li class="main-nav__item has-mega"><a href="services" title="Services" aria-haspopup="true"><span>Services</span></a>
 			<div class="mega">
 				<div class="mega__intro">
 					<strong>Services</strong>
 					<p>Websites, social media and advertising in one place.</p>
-					<a href="services.html">All services</a>
+					<a href="services">All services</a>
 				</div>
 				<ul class="mega__list">
-					<li><a href="website-development.html"><strong>Website Development</strong><small>Custom websites that bring in inquiries</small></a></li>
-					<li><a href="online-store-development.html"><strong>Online Store Development</strong><small>Online sales from catalog to checkout</small></a></li>
-					<li><a href="social-media-management.html"><strong>Social Media Management</strong><small>Regular posts in your brand's voice</small></a></li>
-					<li><a href="online-advertising.html"><strong>Online Advertising</strong><small>Facebook, Instagram and Google ads</small></a></li>
-					<li><a href="seo.html"><strong>SEO</strong><small>Better visibility in search engines</small></a></li>
-					<li><a href="branding-and-design.html"><strong>Branding & Design</strong><small>Logo, colors and visual identity</small></a></li>
+					<li><a href="website-development"><strong>Website Development</strong><small>Custom websites that bring in inquiries</small></a></li>
+					<li><a href="online-store-development"><strong>Online Store Development</strong><small>Online sales from catalog to checkout</small></a></li>
+					<li><a href="social-media-management"><strong>Social Media Management</strong><small>Regular posts in your brand's voice</small></a></li>
+					<li><a href="online-advertising"><strong>Online Advertising</strong><small>Facebook, Instagram and Google ads</small></a></li>
+					<li><a href="seo"><strong>SEO</strong><small>Better visibility in search engines</small></a></li>
+					<li><a href="branding-and-design"><strong>Branding & Design</strong><small>Logo, colors and visual identity</small></a></li>
 				</ul>
 			</div>
 		</li>
-		<li class="main-nav__item has-mega"><a href="free-tools.html" title="Free Tools" aria-haspopup="true"><span>Free Tools</span></a>
+		<li class="main-nav__item has-mega"><a href="free-tools" title="Free Tools" aria-haspopup="true"><span>Free Tools</span></a>
 			<div class="mega">
 				<div class="mega__intro">
 					<strong>Free Tools</strong>
 					<p>Tools we use ourselves in client work. No sign-up.</p>
-					<a href="free-tools.html">All tools</a>
+					<a href="free-tools">All tools</a>
 				</div>
 				<ul class="mega__list">
-					<li><a href="roas-calculator.html"><strong>ROAS Calculator</strong><small>Calculate revenue and profit from ads</small></a></li>
-					<li><a href="social-media-image-sizes.html"><strong>Social Media Image Sizes 2026</strong><small>Image and video sizes for every network</small></a></li>
-					<li><a href="marketing-glossary.html"><strong>Marketing Glossary</strong><small>59 terms explained simply</small></a></li>
+					<li><a href="roas-calculator"><strong>ROAS Calculator</strong><small>Calculate revenue and profit from ads</small></a></li>
+					<li><a href="social-media-image-sizes"><strong>Social Media Image Sizes 2026</strong><small>Image and video sizes for every network</small></a></li>
+					<li><a href="marketing-glossary"><strong>Marketing Glossary</strong><small>59 terms explained simply</small></a></li>
 				</ul>
 			</div>
 		</li>
-		<li class="main-nav__item has-mega"><a href="resources.html" title="Resources" aria-haspopup="true"><span>Resources</span></a>
+		<li class="main-nav__item has-mega"><a href="resources" title="Resources" aria-haspopup="true"><span>Resources</span></a>
 			<div class="mega">
 				<div class="mega__intro">
 					<strong>Resources</strong>
 					<p>Guides to our services, for different needs and industries.</p>
-					<a href="resources.html">All resources</a>
+					<a href="resources">All resources</a>
 				</div>
 				<ul class="mega__list">
-					<li><a href="saas-and-web-app-development.html"><strong>SaaS Platform and Web App Development</strong><small>Custom software</small></a></li>
-					<li><a href="custom-software-development.html"><strong>Custom Software for Businesses: Tasks, Quotes and Invoices</strong><small>Custom software</small></a></li>
-					<li><a href="social-media-management-for-business.html"><strong>Social Media Management for Businesses in BiH</strong><small>Social media</small></a></li>
-					<li><a href="website-redesign.html"><strong>Website Redesign Without Losing Your Google Rankings</strong><small>Websites</small></a></li>
-					<li><a href="online-store-development-bosnia.html"><strong>Online Store Development in BiH</strong><small>Websites</small></a></li>
-					<li><a href="website-development-tuzla.html"><strong>Website Development in Tuzla</strong><small>Websites</small></a></li>
+					<li><a href="saas-and-web-app-development"><strong>SaaS Platform and Web App Development</strong><small>Custom software</small></a></li>
+					<li><a href="custom-software-development"><strong>Custom Software for Businesses: Tasks, Quotes and Invoices</strong><small>Custom software</small></a></li>
+					<li><a href="social-media-management-for-business"><strong>Social Media Management for Businesses in BiH</strong><small>Social media</small></a></li>
+					<li><a href="website-redesign"><strong>Website Redesign Without Losing Your Google Rankings</strong><small>Websites</small></a></li>
+					<li><a href="online-store-development-bosnia"><strong>Online Store Development in BiH</strong><small>Websites</small></a></li>
+					<li><a href="website-development-tuzla"><strong>Website Development in Tuzla</strong><small>Websites</small></a></li>
 				</ul>
 			</div>
 		</li>
-		<li class="main-nav__item"><a href="portfolio.html" title="Portfolio"><span>Portfolio</span></a></li>
-		<li class="main-nav__item is-current"><a href="blog.html" title="Blog"><span>Blog</span></a></li>
-		<li class="main-nav__item"><a href="about.html" title="About Us"><span>About Us</span></a></li>
-		<li class="main-nav__item"><a href="contact.html" title="Contact"><span>Contact</span></a></li>
-		<li class="main-nav__item main-nav__lang"><a href="https://avdicmedia.ba/blog-brzina-web-stranice-core-web-vitals.html" hreflang="bs" lang="bs" title="Bosanski">BIH</a><i aria-hidden="true"></i><a class="is-on" aria-current="true" title="English">ENG</a></li><li class="main-nav__item main-nav__item--cta"><a href="contact.html#poruka" title="Request a Quote"><span>Request a Quote</span></a></li>
+		<li class="main-nav__item"><a href="portfolio" title="Portfolio"><span>Portfolio</span></a></li>
+		<li class="main-nav__item is-current"><a href="blog" title="Blog"><span>Blog</span></a></li>
+		<li class="main-nav__item"><a href="about" title="About Us"><span>About Us</span></a></li>
+		<li class="main-nav__item"><a href="contact" title="Contact"><span>Contact</span></a></li>
+		<li class="main-nav__item main-nav__lang"><a href="https://avdicmedia.ba/blog-brzina-web-stranice-core-web-vitals" hreflang="bs" lang="bs" title="Bosanski">BIH</a><i aria-hidden="true"></i><a class="is-on" aria-current="true" title="English">ENG</a></li><li class="main-nav__item main-nav__item--cta"><a href="contact#poruka" title="Request a Quote"><span>Request a Quote</span></a></li>
 	</ul>
 </header>
 
@@ -93,14 +109,14 @@
 		<!-- ===== Article header ===== -->
 		<div class="section sp-intro">
 			<header class="ar-hero">
-				<img class="ar-hero__image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1985&amp;h=630&amp;q=80" width="1985" height="630" alt="" decoding="async">
+				<img class="ar-hero__image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1985&amp;h=630&amp;q=80" width="1985" height="630" alt="Website Speed: What Core Web Vitals Are and Why a Slow Site Loses Customers" decoding="async">
 				<div class="ar-hero__inner">
 					<span class="ar-hero__cat">Web</span>
 					<h1 class="ar-hero__title">Website Speed: What Core Web Vitals Are and Why a Slow Site Loses Customers</h1>
 				</div>
 			</header>
 			<div class="ar-bar">
-				<a class="ar-bar__back" href="blog.html"><strong>Back</strong> to all articles</a>
+				<a class="ar-bar__back" href="blog"><strong>Back</strong> to all articles</a>
 				<div class="ar-bar__meta"><span class="ar-bar__date">December 3, 2026</span><span>6 min read</span></div>
 			</div>
 		</div>
@@ -145,8 +161,8 @@
 <li>Limit fonts to one or two families.</li>
 </ul>
 <h2 id="zakljucak">Conclusion</h2>
-<p>A fast site is not a luxury. It is the basic condition for people to read you at all. Check your three numbers today; if they are red, that is work that pays off right away. To learn more about what a site must have, read <a href="blog-website-that-sells-25-point-checklist.html">A Website That Sells: Checklist</a>.</p>
-<div class="ar-callout"><strong>Is your site slow or red in PageSpeed?</strong> Avdić Media builds fast websites and optimizes existing ones. See our <a href="website-development.html">Web Design and Online Store</a> service or send us your site's address through the <a href="contact.html">contact form</a> for a free check.</div>
+<p>A fast site is not a luxury. It is the basic condition for people to read you at all. Check your three numbers today; if they are red, that is work that pays off right away. To learn more about what a site must have, read <a href="blog-website-that-sells-25-point-checklist">A Website That Sells: Checklist</a>.</p>
+<div class="ar-callout"><strong>Is your site slow or red in PageSpeed?</strong> Avdić Media builds fast websites and optimizes existing ones. See our <a href="website-development">Web Design and Online Store</a> service or send us your site's address through the <a href="contact">contact form</a> for a free check.</div>
 <h2 id="izvori">Sources</h2><ul class="ar-sources"><li><a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev (Google): Web Vitals</a></li><li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener">Google Search Central, “Understanding Core Web Vitals and Google search results”</a></li><li><a href="https://support.google.com/webmasters/answer/9205520" target="_blank" rel="noopener">Search Console Help: Core Web Vitals report</a></li></ul>
 <h2 id="faq">Frequently asked questions</h2><h3>What are Core Web Vitals?</h3><p>Google's three measures of page experience: LCP (how fast the main content loads), INP (how fast the page responds to a click) and CLS (how much the content shifts).</p><h3>What are good values?</h3><p>LCP up to 2.5 seconds, INP up to 200 milliseconds and CLS up to 0.1, measured on 75% of visits.</p><h3>How can I check my site speed for free?</h3><p>In the PageSpeed Insights tool (pagespeed.web.dev) and in the Core Web Vitals report in Google Search Console.</p><h3>Does site speed affect Google rankings?</h3><p>It does, but Google says helpful, relevant content matters more. Speed helps make sure good content actually gets read.</p>
 					<p><a class="btn" href="#ponuda"><span>Request a Quote</span></a></p>
@@ -154,7 +170,7 @@
 
 				<div class="ar-share">
 					<span>Share this article</span>
-					<div><a href="https://www.facebook.com/sharer/sharer.php?u=https://avdicmedia.com/blog-brzina-web-stranice-core-web-vitals.html" target="_blank" rel="noopener" aria-label="Facebook" class="ar-share__link ar-share__link--fb"></a><a href="mailto:?body=https://avdicmedia.com/blog-brzina-web-stranice-core-web-vitals.html" aria-label="E-mail" class="ar-share__link ar-share__link--mail"></a></div>
+					<div><a href="https://www.facebook.com/sharer/sharer.php?u=https://avdicmedia.com/blog-website-speed-core-web-vitals-explained" target="_blank" rel="noopener" aria-label="Facebook" class="ar-share__link ar-share__link--fb"></a><a href="mailto:?body=https://avdicmedia.com/blog-website-speed-core-web-vitals-explained" aria-label="E-mail" class="ar-share__link ar-share__link--mail"></a></div>
 				</div>
 			</article>
 		</div>
@@ -165,17 +181,17 @@
 				<h2 class="refs-header__title"><span>Blog</span>Keep reading</h2>
 			</div>
 			<div class="ar-cards">
-					<a class="ar-card" href="blog-website-or-online-store-what-you-need.html">
+					<a class="ar-card" href="blog-website-or-online-store-what-you-need">
 						<img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=640&amp;h=380&amp;q=80" width="640" height="380" alt="" loading="lazy" decoding="async">
 						<div class="bl-meta"><span class="bl-meta__cat">Web</span><span>December 3, 2026</span></div>
 						<h3>Website or Online Store: What Does Your Business Really Need?</h3>
 					</a>
-					<a class="ar-card" href="blog-product-page-that-sells-online-store.html">
+					<a class="ar-card" href="blog-product-page-that-sells-online-store">
 						<img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=640&amp;h=380&amp;q=80" width="640" height="380" alt="" loading="lazy" decoding="async">
 						<div class="bl-meta"><span class="bl-meta__cat">Web</span><span>December 3, 2026</span></div>
 						<h3>A Product Page That Sells: 10 Elements Every Online Store Must Have</h3>
 					</a>
-					<a class="ar-card" href="blog-abandoned-carts-why-customers-leave.html">
+					<a class="ar-card" href="blog-abandoned-carts-why-customers-leave">
 						<img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=640&amp;h=380&amp;q=80" width="640" height="380" alt="" loading="lazy" decoding="async">
 						<div class="bl-meta"><span class="bl-meta__cat">Web</span><span>December 3, 2026</span></div>
 						<h3>Abandoned Carts: Why Customers Give Up on Their Order and How to Reduce It</h3>
@@ -225,19 +241,19 @@
 							<h3>Quick links</h3>
 							<ul>
 							<li><a href="./">Home</a></li>
-							<li><a href="services.html">Services</a></li>
-							<li><a href="portfolio.html">Portfolio</a></li>
-							<li><a href="contact.html">Contact</a></li>
+							<li><a href="services">Services</a></li>
+							<li><a href="portfolio">Portfolio</a></li>
+							<li><a href="contact">Contact</a></li>
 							</ul>
 						</nav>
 						<nav class="site-footer__col" aria-label="Resources">
 							<h3>Resources</h3>
 							<ul>
-							<li><a href="blog.html">Blog</a></li>
-							<li><a href="about.html">About Us</a></li>
-							<li><a href="free-tools.html">Free Tools</a></li>
-								<li><a href="resources.html">Resources</a></li>
-								<li><a href="privacy-policy.html">Privacy Policy</a></li>
+							<li><a href="blog">Blog</a></li>
+							<li><a href="about">About Us</a></li>
+							<li><a href="free-tools">Free Tools</a></li>
+								<li><a href="resources">Resources</a></li>
+								<li><a href="privacy-policy">Privacy Policy</a></li>
 							</ul>
 						</nav>
 						<div class="site-footer__col">
@@ -251,33 +267,33 @@
 					<div class="site-footer__group">
 						<h3>Our services</h3>
 						<ul class="site-footer__list site-footer__list--4">
-							<li><a href="website-development.html">Website Development</a></li>
-							<li><a href="social-media-management.html">Social Media Management</a></li>
-							<li><a href="seo.html">SEO</a></li>
-							<li><a href="branding-and-design.html">Branding and logo</a></li>
-							<li><a href="online-store-development.html">Online Store Development</a></li>
-							<li><a href="online-advertising.html">Facebook and Instagram ads</a></li>
-							<li><a href="online-advertising.html">Google Ads</a></li>
-							<li><a href="services.html">Photo and video</a></li>
-							<li><a href="website-development.html">Website redesign</a></li>
-							<li><a href="social-media-management.html">Content creation</a></li>
-							<li><a href="services.html">Email marketing</a></li>
-							<li><a href="branding-and-design.html">Graphic design</a></li>
-							<li><a href="website-development.html">Website maintenance</a></li>
+							<li><a href="website-development">Website Development</a></li>
+							<li><a href="social-media-management">Social Media Management</a></li>
+							<li><a href="seo">SEO</a></li>
+							<li><a href="branding-and-design">Branding and logo</a></li>
+							<li><a href="online-store-development">Online Store Development</a></li>
+							<li><a href="online-advertising">Facebook and Instagram ads</a></li>
+							<li><a href="online-advertising">Google Ads</a></li>
+							<li><a href="services">Photo and video</a></li>
+							<li><a href="website-development">Website redesign</a></li>
+							<li><a href="social-media-management">Content creation</a></li>
+							<li><a href="services">Email marketing</a></li>
+							<li><a href="branding-and-design">Graphic design</a></li>
+							<li><a href="website-development">Website maintenance</a></li>
 						</ul>
 					</div>
 					<div class="site-footer__group">
 						<h3>Latest from the blog</h3>
 						<ul class="site-footer__list site-footer__list--3">
-							<li><a href="blog-website-redesign-when-and-how.html">Website redesign</a></li>
-							<li><a href="blog-website-for-restaurant-and-cafe.html">Websites for restaurants and cafés</a></li>
-							<li><a href="blog-landing-page-what-it-is-when-you-need-one.html">Landing page</a></li>
-							<li><a href="blog-multilingual-website-reach-diaspora-foreign-customers.html">Multilingual website</a></li>
-							<li><a href="blog-website-for-dentists-and-clinics.html">Websites for dentists, practices and clinics</a></li>
-							<li><a href="blog-website-development-complete-guide.html">Website development</a></li>
-							<li><a href="blog-website-development-in-installments.html">Website development in installments</a></li>
-							<li><a href="blog-online-store-development-step-by-step-guide.html">Online Store Development in BiH: A Step-by-Step Guide</a></li>
-							<li><a href="blog-how-much-does-a-website-cost.html">How Much Does a Website Cost and What Determines the Price</a></li>
+							<li><a href="blog-website-redesign-when-and-how">Website redesign</a></li>
+							<li><a href="blog-website-for-restaurant-and-cafe">Websites for restaurants and cafés</a></li>
+							<li><a href="blog-landing-page-what-it-is-when-you-need-one">Landing page</a></li>
+							<li><a href="blog-multilingual-website-reach-diaspora-foreign-customers">Multilingual website</a></li>
+							<li><a href="blog-website-for-dentists-and-clinics">Websites for dentists, practices and clinics</a></li>
+							<li><a href="blog-website-development-complete-guide">Website development</a></li>
+							<li><a href="blog-website-development-in-installments">Website development in installments</a></li>
+							<li><a href="blog-online-store-development-step-by-step-guide">Online Store Development in BiH: A Step-by-Step Guide</a></li>
+							<li><a href="blog-how-much-does-a-website-cost">How Much Does a Website Cost and What Determines the Price</a></li>
 						</ul>
 					</div>
 				</div>
@@ -293,7 +309,7 @@
 				</div>
 				<div class="bottom-bar__col legal">
 					<span class="legal__nav">
-						<a href="privacy-policy.html">Privacy Policy</a>
+						<a href="privacy-policy">Privacy Policy</a>
 						<a href="#cookie" role="button" data-cookie="settings">Cookie settings</a>
 					</span>
 					<span class="legal__copy">© 2026 Avdić Media</span>
@@ -318,7 +334,7 @@
 		<div class="cookie__notice">
 			<div>
 				<div>
-					<p class="cookie__text">This site uses cookies so that it works properly and is as pleasant to use as possible. You can find more details about cookies <a href="privacy-policy.html#kolacici">here</a>.</p>
+					<p class="cookie__text">This site uses cookies so that it works properly and is as pleasant to use as possible. You can find more details about cookies <a href="privacy-policy#kolacici">here</a>.</p>
 					<p class="cookie__actions"><a class="btn" href="#cookie-settings" role="button" data-cookie="settings"><span>Manage cookies</span></a><a class="btn" href="#" role="button" data-cookie="accept-all"><span>Accept</span></a></p>
 				</div>
 			</div>
