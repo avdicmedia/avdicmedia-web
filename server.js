@@ -1,14 +1,23 @@
-// Statični sajt iz foldera public/ + slanje upita s formi (POST /posalji).
-// Postavke (varijable okoline): RECAPTCHA_SECRET, SMTP_USER, SMTP_PASS, opcionalno SMTP_HOST, SMTP_PORT, MAIL_TO, MAIL_FROM.
+// Avdić Media: dvije jezičke verzije iz jednog servera.
+//   avdicmedia.ba  -> public/bs (bosanski)      avdicmedia.com -> public/en (engleski)
+//   css, js i slike su zajednički (public/css, public/js, public/img).
+// Slanje upita s formi: POST /posalji.
+// Postavke (varijable okoline): RECAPTCHA_SECRET, SMTP_USER, SMTP_PASS; opcionalno SMTP_HOST, SMTP_PORT,
+// MAIL_TO, MAIL_FROM i SITE_LANG (bs ili en, ako jezik ne treba zavisiti od domene).
 const http = require("http"), https = require("https"), fs = require("fs"), path = require("path"), zlib = require("zlib");
 
 // vrijednosti iz .env znaju doći s razmakom, navodnicima ili znakom novog reda na kraju
-for (const k of ["RECAPTCHA_SECRET", "SMTP_USER", "SMTP_PASS", "SMTP_HOST", "SMTP_PORT", "MAIL_TO", "MAIL_FROM"]) {
+for (const k of ["RECAPTCHA_SECRET", "SMTP_USER", "SMTP_PASS", "SMTP_HOST", "SMTP_PORT", "MAIL_TO", "MAIL_FROM", "SITE_LANG"]) {
   if (process.env[k] != null) process.env[k] = String(process.env[k]).trim().replace(/^(["'])(.*)\1$/, "$2").trim();
 }
 if (process.env.SMTP_PASS) process.env.SMTP_PASS = process.env.SMTP_PASS.replace(/\s+/g, "");
+
 const ROOT = path.join(__dirname, "public");
-const DOMAIN = process.env.SITE_DOMAIN || "avdicmedia.com";
+const LANGS = ["bs", "en"];
+const DOMAINS = { bs: "avdicmedia.ba", en: "avdicmedia.com" };
+const SLUGS = JSON.parse(fs.readFileSync(path.join(ROOT, "slugs.json"), "utf8")); // bosanska adresa -> engleska
+const OTHER_NAME = { en: SLUGS, bs: Object.fromEntries(Object.entries(SLUGS).map(([b, e]) => [e, b])) };
+const langOf = host => LANGS.includes(process.env.SITE_LANG) ? process.env.SITE_LANG : (host.endsWith(".ba") ? "bs" : "en");
 const PHONE = "+387 62 065 772";
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
@@ -16,6 +25,7 @@ const TYPES = {
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon",
 };
 const TEXT = new Set([".html", ".css", ".js", ".txt", ".xml", ".json", ".svg"]);
+const SHARED = /^\/(css|js|img)\//;
 const SEC = {
   "x-content-type-options": "nosniff", "x-frame-options": "DENY", "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
@@ -30,15 +40,24 @@ const SEC = {
     "form-action 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'",
   ].join("; "),
 };
-// stare adrese -> nove
-const MOVED = {
-  "/index.html": "/", "/blog/": "/blog.html", "/blog/index.html": "/blog.html", "/blog": "/blog.html",
-  "/resursi/roas-kalkulator.html": "/alat-roas-kalkulator.html", "/resursi/dimenzije-objava.html": "/alat-dimenzije-objava.html",
-  "/resursi/rjecnik-marketinga.html": "/alat-rjecnik-marketinga.html", "/resursi/": "/besplatni-alati.html", "/resursi/index.html": "/besplatni-alati.html",
-  "/kontakt/": "/kontakt.html", "/usluge/": "/usluge.html", "/portfolio/": "/portfolio.html", "/o-nama/": "/o-nama.html",
-};
-const NOT_FOUND = fs.readFileSync(path.join(ROOT, "404.html"), "utf8").replace("<head>", '<head>\n\t<base href="/">');
+const NOT_FOUND = {};
+for (const l of LANGS) NOT_FOUND[l] = fs.readFileSync(path.join(ROOT, l, "404.html"), "utf8").replace("<head>", '<head>\n\t<base href="/">');
 const gz = new Map();
+
+const MSG = {
+  bs: {
+    sent: "Hvala! Vaš upit je poslan. Javit ćemo vam se u roku od jednog radnog dana.", sentShort: "Hvala! Vaš upit je poslan.",
+    required: "Upišite ime i prezime, telefon i e-mail.", email: "E-mail adresa nije ispravna.", robot: "Potvrdite da niste robot.",
+    setup: "Forma još nije podešena. Pozovite nas na " + PHONE + ".", many: "Previše pokušaja. Pokušajte ponovo za nekoliko minuta.",
+    captcha: "Provjera „Nisam robot\" nije uspjela. Pokušajte ponovo.", fail: "Poruka nije poslana. Pozovite nas na " + PHONE + ".", bad: "Neispravan zahtjev.",
+  },
+  en: {
+    sent: "Thank you! Your inquiry has been sent. We will get back to you within one business day.", sentShort: "Thank you! Your inquiry has been sent.",
+    required: "Please enter your full name, phone and e-mail.", email: "The e-mail address is not valid.", robot: "Please confirm you are not a robot.",
+    setup: "The form is not set up yet. Call us at " + PHONE + ".", many: "Too many attempts. Please try again in a few minutes.",
+    captcha: "The “I'm not a robot” check failed. Please try again.", fail: "Your message was not sent. Call us at " + PHONE + ".", bad: "Invalid request.",
+  },
+};
 
 function send(req, res, status, headers, body) {
   res.writeHead(status, { ...SEC, ...headers });
@@ -47,17 +66,18 @@ function send(req, res, status, headers, body) {
 function json(req, res, status, ok, message) {
   send(req, res, status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }, JSON.stringify({ ok, message }));
 }
-function notFound(req, res) {
-  send(req, res, 404, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }, NOT_FOUND);
+function notFound(req, res, lang) {
+  send(req, res, 404, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }, NOT_FOUND[lang]);
 }
-function serveFile(req, res, file, p) {
+function serveFile(req, res, file, p, lang) {
   fs.readFile(file, (err, buf) => {
-    if (err) return notFound(req, res);
+    if (err) return notFound(req, res, lang);
     const ext = path.extname(file).toLowerCase();
     const headers = {
       "content-type": TYPES[ext] || "application/octet-stream",
       "cache-control": p.startsWith("/img/") ? "public, max-age=2592000" : (ext === ".css" || ext === ".js") ? "public, max-age=3600" : "no-cache",
     };
+    if (ext === ".html") headers["content-language"] = lang;
     if (TEXT.has(ext) && /\bgzip\b/.test(String(req.headers["accept-encoding"] || ""))) {
       const key = file + ":" + buf.length;
       if (!gz.has(key)) gz.set(key, zlib.gzipSync(buf));
@@ -86,33 +106,35 @@ function verifyCaptcha(token, ip) {
     r.end(body);
   });
 }
-function handleForm(req, res) {
+function handleForm(req, res, hostLang) {
   const ip = oneLine(String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0], 60);
-  const fail = "Poruka nije poslana. Pozovite nas na " + PHONE + ".";
   let raw = "", tooBig = false;
   req.on("data", c => { raw += c; if (raw.length > 30000) { tooBig = true; req.destroy(); } });
   req.on("end", async () => {
     if (tooBig) return;
+    let M = MSG[hostLang];
     try {
       const f = new URLSearchParams(raw);
-      if (oneLine(f.get("website"), 10)) return json(req, res, 200, true, "Hvala! Vaš upit je poslan."); // skriveno polje: robot
+      const lang = LANGS.includes(f.get("jezik")) ? f.get("jezik") : hostLang;
+      M = MSG[lang];
+      if (oneLine(f.get("website"), 10)) return json(req, res, 200, true, M.sentShort); // skriveno polje: robot
       const ime = oneLine(f.get("ime"), 120), telefon = oneLine(f.get("telefon"), 60), email = oneLine(f.get("email"), 160);
       const firma = oneLine(f.get("tvrtka"), 160), usluga = oneLine(f.get("usluga"), 160), stranica = oneLine(f.get("stranica"), 200);
       const poruka = String(f.get("opis") || f.get("poruka") || "").replace(/\0/g, "").trim().slice(0, 5000);
-      if (!ime || !telefon || !email) return json(req, res, 422, false, "Upišite ime i prezime, telefon i e-mail.");
-      if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) return json(req, res, 422, false, "E-mail adresa nije ispravna.");
+      if (!ime || !telefon || !email) return json(req, res, 422, false, M.required);
+      if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) return json(req, res, 422, false, M.email);
       const token = String(f.get("g-recaptcha-response") || "").slice(0, 4000);
-      if (!token) return json(req, res, 422, false, "Potvrdite da niste robot.");
+      if (!token) return json(req, res, 422, false, M.robot);
       if (!process.env.RECAPTCHA_SECRET || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
         console.error("Forma nije podešena: nedostaje RECAPTCHA_SECRET, SMTP_USER ili SMTP_PASS.");
-        return json(req, res, 500, false, "Forma još nije podešena. Pozovite nas na " + PHONE + ".");
+        return json(req, res, 500, false, M.setup);
       }
-      if (tooMany(ip)) return json(req, res, 429, false, "Previše pokušaja. Pokušajte ponovo za nekoliko minuta.");
+      if (tooMany(ip)) return json(req, res, 429, false, M.many);
       const captchaError = await verifyCaptcha(token, ip);
       if (captchaError) {
         console.error("reCAPTCHA provjera nije prošla:", captchaError, "| dužina tokena:", token.length, "| dužina ključa:", process.env.RECAPTCHA_SECRET.length);
         res.setHeader("x-captcha-error", captchaError.replace(/[^a-z0-9:,_-]/gi, ""));
-        return json(req, res, 422, false, "Provjera „Nisam robot\" nije uspjela. Pokušajte ponovo.");
+        return json(req, res, 422, false, M.captcha);
       }
 
       const port = Number(process.env.SMTP_PORT || 465);
@@ -120,45 +142,51 @@ function handleForm(req, res) {
         host: process.env.SMTP_HOST || "smtp.gmail.com", port, secure: port === 465,
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
       });
+      const site = DOMAINS[lang];
       await mailer.sendMail({
-        from: { name: "Upit sa sajta", address: process.env.MAIL_FROM || process.env.SMTP_USER },
+        from: { name: "Upit sa sajta " + site, address: process.env.MAIL_FROM || process.env.SMTP_USER },
         to: process.env.MAIL_TO || process.env.SMTP_USER, replyTo: { name: ime, address: email },
-        subject: "Novi upit sa sajta: " + ime + (usluga ? " (" + usluga + ")" : ""),
-        text: "Novi upit sa web stranice\n\nIme i prezime: " + ime + "\nTelefon: " + telefon + "\nE-mail: " + email
+        subject: "Novi upit (" + site + "): " + ime + (usluga ? " (" + usluga + ")" : ""),
+        text: "Novi upit sa web stranice " + site + (lang === "en" ? " (engleska verzija)" : "") + "\n\nIme i prezime: " + ime + "\nTelefon: " + telefon + "\nE-mail: " + email
           + (firma ? "\nFirma: " + firma : "") + (usluga ? "\nZanima ga/je: " + usluga : "") + (stranica ? "\nPoslano sa stranice: " + stranica : "")
           + "\n\nPoruka:\n" + (poruka || "(bez poruke)") + "\n",
       });
-      json(req, res, 200, true, "Hvala! Vaš upit je poslan. Javit ćemo vam se u roku od jednog radnog dana.");
+      json(req, res, 200, true, M.sent);
     } catch (e) {
       console.error("Slanje upita nije uspjelo:", e && e.message);
-      json(req, res, 500, false, fail);
+      json(req, res, 500, false, M.fail);
     }
   });
 }
 
 // ---------- server ----------
 http.createServer((req, res) => {
-  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().split(":")[0].toLowerCase();
-  if (host === "www." + DOMAIN) {
-    res.writeHead(301, { location: "https://" + DOMAIN + (req.url.startsWith("/") ? req.url : "/") });
+  let host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().split(":")[0].toLowerCase();
+  if (host.startsWith("www.") && Object.values(DOMAINS).includes(host.slice(4))) {
+    res.writeHead(301, { location: "https://" + host.slice(4) + (req.url.startsWith("/") ? req.url : "/") });
     return res.end();
   }
+  const lang = langOf(host);
   let p;
   try { p = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { res.writeHead(400); return res.end(); }
 
   if (p === "/posalji") {
-    if (req.method !== "POST") return json(req, res, 405, false, "Neispravan zahtjev.");
-    return handleForm(req, res);
+    if (req.method !== "POST") return json(req, res, 405, false, MSG[lang].bad);
+    return handleForm(req, res, lang);
   }
   if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { allow: "GET, HEAD" }); return res.end(); }
 
-  if (MOVED[p]) { res.writeHead(301, { location: MOVED[p] }); return res.end(); }
-  const old = /^\/blog\/([a-z0-9-]+)\.html$/.exec(p); // stare adrese članaka
-  if (old) { res.writeHead(301, { location: "/blog-" + old[1] + ".html" }); return res.end(); }
-
+  if (p === "/index.html") { res.writeHead(301, { location: "/" }); return res.end(); }
   if (p === "/") p = "/index.html";
   else if (!path.extname(p)) p = p.replace(/\/$/, "") + ".html"; // /usluge -> usluge.html
-  const file = path.join(ROOT, p);
-  if (!file.startsWith(ROOT + path.sep) || p === "/404.html") return notFound(req, res);
-  serveFile(req, res, file, p);
+
+  const dir = SHARED.test(p) ? ROOT : path.join(ROOT, lang);
+  const file = path.join(dir, p);
+  if (!file.startsWith(dir + path.sep) || p === "/404.html" || p === "/slugs.json") return notFound(req, res, lang);
+  if (!SHARED.test(p) && p.endsWith(".html") && !fs.existsSync(file)) {
+    // adresa iz druge jezičke verzije (npr. /usluge.html na engleskoj domeni) -> ista stranica na ovom jeziku
+    const name = OTHER_NAME[lang][p.slice(1)];
+    if (name) { res.writeHead(301, { location: "/" + name }); return res.end(); }
+  }
+  serveFile(req, res, file, p, lang);
 }).listen(process.env.PORT || 3000, "0.0.0.0", () => console.log("Radi na portu " + (process.env.PORT || 3000)));

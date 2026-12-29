@@ -92,7 +92,7 @@
 	if (calc) {
 		var el = function (id) { return document.getElementById(id); };
 		var val = function (id) { return +el(id).value; };
-		var fmt = function (n) { return n.toLocaleString('bs', { maximumFractionDigits: 2 }); };
+		var fmt = function (n) { return n.toLocaleString(document.documentElement.lang === 'en' ? 'en' : 'bs', { maximumFractionDigits: 2 }); };
 		var inputs = [].slice.call(calc.querySelectorAll('.tl-range input'));
 		var run = function () {
 			inputs.forEach(function (i) { el(i.id + '-v').textContent = fmt(+i.value) + (i.getAttribute('data-u') || ''); });
@@ -143,9 +143,9 @@
 		var show = function (n, scroll) {
 			cur = Math.max(1, Math.min(total, n));
 			rows.forEach(function (r, i) { r.hidden = Math.floor(i / per) + 1 !== cur; });
-			var html = '<a class="bl-pages__arrow' + (cur === 1 ? ' is-off' : '') + '" href="#" data-p="' + (cur - 1) + '" aria-label="Prethodna stranica">&larr;</a>';
+			var html = '<a class="bl-pages__arrow' + (cur === 1 ? ' is-off' : '') + '" href="#" data-p="' + (cur - 1) + '" aria-label="' + (document.documentElement.lang === 'en' ? 'Previous page' : 'Prethodna stranica') + '">&larr;</a>';
 			for (var i = 1; i <= total; i++) html += '<a href="#" data-p="' + i + '"' + (i === cur ? ' class="is-active" aria-current="page"' : '') + '>' + i + '</a>';
-			html += '<a class="bl-pages__arrow' + (cur === total ? ' is-off' : '') + '" href="#" data-p="' + (cur + 1) + '" aria-label="Sljedeća stranica">&rarr;</a>';
+			html += '<a class="bl-pages__arrow' + (cur === total ? ' is-off' : '') + '" href="#" data-p="' + (cur + 1) + '" aria-label="' + (document.documentElement.lang === 'en' ? 'Next page' : 'Sljedeća stranica') + '">&rarr;</a>';
 			pages.innerHTML = html;
 			if (scroll) list.scrollIntoView({ block: 'start' });
 		};
@@ -165,6 +165,15 @@
 	var forms = [].slice.call(document.querySelectorAll('form.sp-form'));
 	if (!forms.length || !window.fetch || !window.FormData) return;
 
+	var EN = document.documentElement.lang === 'en';
+	var T = EN ? {
+		robot: 'Please tick “I\'m not a robot” before sending.', sending: 'Sending your inquiry…', ok: 'Thank you! Your inquiry has been sent.',
+		fail: 'Your message was not sent. Please try again.', net: 'Your message was not sent. Call us at +387 62 065 772 or use the e-mail address on the Contact page.'
+	} : {
+		robot: 'Označite „Nisam robot" prije slanja.', sending: 'Šaljemo vaš upit…', ok: 'Hvala! Vaš upit je poslan.',
+		fail: 'Poruka nije poslana. Pokušajte ponovo.', net: 'Poruka nije poslana. Pozovite nas na +387 62 065 772 ili nam pišite na e-mail sa stranice Kontakt.'
+	};
+
 	forms.forEach(function (form) {
 		var status = form.querySelector('.sp-form__status');
 		var button = form.querySelector('button[type="submit"]');
@@ -179,24 +188,25 @@
 			event.preventDefault();
 			if (form.getAttribute('data-sending')) return;
 			var data = new FormData(form);
-			if (!data.get('g-recaptcha-response')) { say('Označite „Nisam robot" prije slanja.', 'error'); return; }
+			if (!data.get('g-recaptcha-response')) { say(T.robot, 'error'); return; }
 			data.set('stranica', document.title);
+			data.set('jezik', EN ? 'en' : 'bs');
 			form.setAttribute('data-sending', '1');
 			if (button) button.disabled = true;
-			say('Šaljemo vaš upit…', '');
+			say(T.sending, '');
 
 			fetch(form.getAttribute('action'), { method: 'POST', body: new URLSearchParams(data), headers: { 'Accept': 'application/json' } })
 				.then(function (r) { return r.json(); })
 				.then(function (res) {
 					if (res && res.ok) {
 						form.reset();
-						say(res.message || 'Hvala! Vaš upit je poslan.', 'ok');
+						say(res.message || T.ok, 'ok');
 					} else {
-						say((res && res.message) || 'Poruka nije poslana. Pokušajte ponovo.', 'error');
+						say((res && res.message) || T.fail, 'error');
 					}
 				})
 				.catch(function () {
-					say('Poruka nije poslana. Pozovite nas na +387 62 065 772 ili pišite na avdicmedia@gmail.com.', 'error');
+					say(T.net, 'error');
 				})
 				.then(function () {
 					form.removeAttribute('data-sending');

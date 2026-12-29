@@ -5884,3 +5884,95 @@ svg:not(:root) {
 
 /* O nama: registered-company badge under the hero buttons */
 .ab-hero__reg { margin-top: 34px; }
+
+
+/* language switch in the menu: BIH | ENG (each language lives on its own domain) */
+.main-nav__lang {
+	display: flex;
+	align-items: center;
+	margin-left: 8px;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+body .main-nav .main-nav__item.main-nav__lang > a {
+	height: auto;
+	padding: 8px 6px;
+	color: #9b9b9b;
+	background: none;
+	cursor: pointer;
+}
+
+body .main-nav .main-nav__item.main-nav__lang > a.is-on {
+	color: var(--brand);
+	cursor: default;
+}
+
+body .main-nav .main-nav__item.main-nav__lang > a[href]:hover {
+	color: #000;
+}
+
+.main-nav__lang > i {
+	width: 1px;
+	height: 13px;
+	background: #cfcfcf;
+}
+
+@media (max-width: 1200px) {
+	.main-nav__lang { margin-left: 2px; font-size: 12px; }
+	body .main-nav .main-nav__item.main-nav__lang > a { padding: 8px 4px; }
+}
+
+@media (max-width: 950px) {
+	.main-nav__lang {
+		justify-content: flex-start;
+		margin-left: 0;
+		padding: 6px calc(var(--gutter) - 8px);
+		font-size: 15px;
+		background: var(--white);
+	}
+	body .main-nav .main-nav__item.main-nav__lang > a { padding: 9px 8px; }
+}
+
+/* narrow desktop: the menu and the logo must not touch */
+@media (min-width: 1201px) and (max-width: 1330px) {
+	.main-nav__item { font-size: 15px; }
+	.main-nav .main-nav__item > a { padding: 0 7px; }
+	.main-nav .main-nav__item--cta > a { padding: 0 18px; }
+}
+
+@media (min-width: 951px) and (max-width: 1120px) {
+	.site-header .brand__logo { width: 150px; height: auto; }
+	.main-nav__item { font-size: 13px; }
+	.main-nav .main-nav__item > a { padding: 0 5px; }
+	.main-nav .main-nav__item--cta { margin-left: 6px; }
+	.main-nav .main-nav__item--cta > a { padding: 0 13px; }
+	.has-mega > a span::after { margin-left: 4px; }
+}
+
+/* phones and tablets: the language choice sits in the top bar, next to the menu button */
+.lang-bar { display: none; }
+
+@media (max-width: 950px) {
+	.main-nav .main-nav__lang { display: none; }
+	.lang-bar {
+		position: absolute;
+		top: 50%;
+		right: calc(var(--gutter) + 46px);
+		display: flex;
+		align-items: center;
+		transform: translateY(-50%);
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+	}
+	.lang-bar > a { padding: 8px 6px; color: #9b9b9b; text-decoration: none; }
+	.lang-bar > a.is-on { color: var(--brand); }
+	.lang-bar > i { width: 1px; height: 13px; background: #cfcfcf; }
+}
+
+@media (min-width: 951px) and (max-width: 1000px) {
+	.main-nav .main-nav__item > a { padding: 0 4px; }
+	.main-nav .main-nav__item--cta > a { padding: 0 9px; }
+}
