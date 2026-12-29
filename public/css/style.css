@@ -1827,6 +1827,7 @@ svg:not(:root) {
 	}
 
 	.service .service__art {
+		height: auto; /* keeps its shape before the picture loads */
 		position: relative;
 		order: 2;
 		top: auto;
