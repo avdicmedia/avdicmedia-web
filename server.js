@@ -4,6 +4,7 @@
 // Slanje upita s formi: POST /posalji.
 // Postavke (varijable okoline): RECAPTCHA_SECRET, SMTP_USER, SMTP_PASS; opcionalno SMTP_HOST, SMTP_PORT,
 // MAIL_TO, MAIL_FROM i SITE_LANG (bs ili en, ako jezik ne treba zavisiti od domene).
+const admin = require("./admin");
 const http = require("http"), https = require("https"), fs = require("fs"), path = require("path"), zlib = require("zlib");
 
 // vrijednosti iz .env znaju doći s razmakom, navodnicima ili znakom novog reda na kraju
@@ -151,6 +152,10 @@ function handleForm(req, res, hostLang) {
           + (firma ? "\nFirma: " + firma : "") + (usluga ? "\nZanima ga/je: " + usluga : "") + (stranica ? "\nPoslano sa stranice: " + stranica : "")
           + "\n\nPoruka:\n" + (poruka || "(bez poruke)") + "\n",
       });
+      admin.sacuvajUpit({
+        ime, telefon, email, firma, usluga, stranica, poruka, sajt: site, jezik: lang,
+        besplatna: /besplatn|free website|free-website/i.test(usluga + " " + stranica),
+      });
       json(req, res, 200, true, M.sent);
     } catch (e) {
       console.error("Slanje upita nije uspjelo:", e && e.message);
@@ -194,6 +199,7 @@ http.createServer((req, res) => {
     if (req.method !== "POST") return json(req, res, 405, false, MSG[lang].bad);
     return handleForm(req, res, lang);
   }
+  if (p === "/admin" || p.startsWith("/admin/")) return void admin.ruta(req, res, p);
   if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { allow: "GET, HEAD" }); return res.end(); }
 
   const query = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
